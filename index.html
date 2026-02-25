@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS cursor property in jQuery</title>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #85d5de;
+            padding: 30px 20px;
+        }
+
+        /* MAIN HEADER */
+        .header {
+            width: 100%;
+            background: white;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+            margin-bottom: 0;
+        }
+
+        /* TOP BAR */
+        .header-top {
+            max-width: 1400px;
+            margin: auto;
+            padding: 40px 50px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        /* LOGO */
+        .logo h1 {
+            font-size: 50px;
+            letter-spacing: 2px;
+            font-weight: 700;
+            color: #000;
+        }
+
+        .logo span {
+            font-size: 15px;
+            color: #ff4c4c;
+            letter-spacing: 4px;
+            display: block;
+            margin-top: 5px;
+        }
+
+        /* CONTACT */
+        .contact {
+            text-align: right;
+        }
+
+        .phone {
+            font-size: 18px;
+            color: #ff4c4c;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        .phone i {
+            margin-right: 8px;
+        }
+
+        .address {
+            font-size: 12px;
+            color: #555;
+            line-height: 1.6;
+            margin-bottom: 12px;
+        }
+
+        /* SOCIAL ICONS */
+        .social-icons {
+            display: flex;
+            gap: 18px;
+            justify-content: flex-end;
+        }
+
+        .social-icons a {
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .social-icons i {
+            font-size: 20px;
+            color: #ff4c4c;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .social-icons i:hover {
+            transform: scale(1.15);
+        }
+
+        /* NAV BAR */
+        .navbar {
+            background: #000;
+            margin-bottom: 30px;
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0;
+        }
+
+        .nav-links {
+            display: flex;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            padding: 14px 30px;
+            font-size: 15px;
+            transition: 0.3s;
+            background: #ff4c4c;
+            font-weight: 600;
+        }
+
+        .nav-links a:hover {
+            background: #e63939;
+        }
+
+        /* RIGHT ICONS */
+        .nav-icons {
+            padding-right: 20px;
+            display: flex;
+            gap: 20px;
+        }
+
+        .nav-icons i {
+            color: #ff4c4c;
+            font-size: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .nav-icons i:hover {
+            transform: scale(1.15);
+        }
+
+        /* MAIN CONTENT */
+        .content {
+            max-width: 1400px;
+            margin: auto;
+             text-align: center;
+            background: white;
+            padding: 40px;
+            border-radius: 0 0 8px 8px;
+        }
+
+        .instructions-title {
+            font-size: 28px;
+            font-weight: bold;
+            margin-bottom: 30px;
+            color: #333;
+        }
+
+        .instructions {
+            font-size: 16px;
+            line-height: 1.8;
+            color: #555;
+            margin-bottom: 40px;
+        }
+
+        .instructions p {
+            margin-bottom: 8px;
+        }
+
+        .images-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .image-container {
+            text-align: center;
+        }
+
+        .image-wrapper {
+            position: relative;
+            overflow: hidden;
+            margin-bottom: 15px;
+            cursor: crosshair;
+            border: 2px solid #ddd;
+            border-radius: 4px;
+            transition: border-color 0.3s;
+        }
+
+        .image-wrapper:hover {
+            border-color: #999;
+        }
+
+        .image-wrapper img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .click-count {
+            font-size: 18px;
+            font-weight: bold;
+            color: #333;
+        }
+
+        @media (max-width: 768px) {
+            .images-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .header-top {
+                flex-direction: column;
+                padding: 30px 20px;
+            }
+
+            .contact {
+                text-align: left;
+                margin-top: 20px;
+            }
+
+            .logo h1 {
+                font-size: 36px;
+            }
+
+            .content {
+                padding: 20px;
+            }
+
+            .nav-container {
+                flex-wrap: wrap;
+                justify-content: space-between;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- HEADER -->
+    <header class="header">
+        <div class="header-top">
+            <div class="logo">
+                <h1>RICHARD B. SUNGCAD</h1>
+                <span>OUTPUT</span>
+            </div>
+
+            <div class="contact">
+                <div class="phone">
+                    <i class="fas fa-phone"></i> +639614532994
+                </div>
+                <div class="address">
+                    Purok Lower Bagong Silang, Balangasan District,<br>
+                    Pagadian City, Philippines
+                </div>
+                <div class="social-icons">
+                    <a href="https://facebook.com" target="_blank" title="Facebook">
+                        <i class="fab fa-facebook-f"></i>
+                    </a>
+                    <a href="https://instagram.com" target="_blank" title="Instagram">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                    <a href="https://youtube.com" target="_blank" title="YouTube">
+                        <i class="fab fa-youtube"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- NAVIGATION -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-links">
+                <a href="#" class="active">Home</a>
+            </div>
+            <div class="nav-icons">
+                <i class="fas fa-shopping-bag"></i>
+                <i class="far fa-heart"></i>
+            </div>
+        </div>
+    </nav>
+
+    <!-- MAIN CONTENT -->
+    <div class="content">
+        <div class="instructions-title">CSS cursor property in jQuery</div>
+        
+        
+        <div class="images-grid">
+            <div class="image-container">
+                <div class="image-wrapper" data-image="1">
+                    <img src="profile.jpg" alt="Profile picture">
+                </div>
+                <div class="click-count">Clicked: <span class="count">0</span></div>
+            </div>
+
+            
+    <script>
+        $(document).ready(function() {
+            // Store click counts for each image
+            const clickCounts = {
+                1: 0,
+                2: 0,
+                3: 0,
+                4: 0
+            };
+
+            // Handle image wrapper clicks
+            $('.image-wrapper').on('click', function(e) {
+                e.stopPropagation();
+                
+                const imageNum = $(this).data('image');
+                const $countSpan = $(this).siblings('.click-count').find('.count');
+                
+                // Increment click count
+                clickCounts[imageNum]++;
+                
+                // If clicks exceed 5, reset to 1
+                if (clickCounts[imageNum] > 5) {
+                    clickCounts[imageNum] = 1;
+                    $(this).css('cursor', 'crosshair');
+                } else if (clickCounts[imageNum] === 5) {
+                    // Change cursor to wait at 5 clicks
+                    $(this).css('cursor', 'wait');
+                }
+                
+                // Update display
+                $countSpan.text(clickCounts[imageNum]);
+            });
+
+            // Handle cursor changes on hover
+            $('.image-wrapper').on('mouseenter', function() {
+                const imageNum = $(this).data('image');
+                
+                // If count is 5, change cursor to wait
+                if (clickCounts[imageNum] === 5) {
+                    $(this).css('cursor', 'wait');
+                } else {
+                    // Otherwise, show crosshair
+                    $(this).css('cursor', 'crosshair');
+                }
+            });
+
+            $('.image-wrapper').on('mouseleave', function() {
+                $(this).css('cursor', 'auto');
+            });
+
+            // Initialize cursors on load
+            $('.image-wrapper').css('cursor', 'crosshair');
+        });
+    </script>
+</body>
+</html>

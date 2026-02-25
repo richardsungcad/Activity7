@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Richard B. Sungcad - Portfolio</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #fff;
+        }
+
+        /* Header Top Section */
+        .header-top {
+            background-color: #f9f9f9;
+            padding: 40px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            border-bottom: 1px solid #eee;
+        }
+
+        .header-left {
+            flex: 1;
+        }
+
+        .header-title {
+            font-size: 48px;
+            font-weight: 900;
+            letter-spacing: 2px;
+            color: #000;
+            margin-bottom: 10px;
+        }
+
+        .header-subtitle {
+            font-size: 14px;
+            letter-spacing: 3px;
+            color: #e74c3c;
+            font-weight: 600;
+        }
+
+        .header-right {
+            flex: 1;
+            text-align: right;
+        }
+
+        .contact-info {
+            margin-bottom: 20px;
+        }
+
+        .phone {
+            font-size: 18px;
+            color: #e74c3c;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .phone i {
+            margin-right: 8px;
+        }
+
+        .address {
+            font-size: 13px;
+            color: #666;
+            line-height: 1.6;
+        }
+
+        .social-icons {
+            margin-top: 12px;
+            display: flex;
+            gap: 18px;
+            justify-content: flex-end;
+        }
+
+        .social-icons a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            color: #e74c3c;
+            font-size: 20px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            width: 28px;
+            height: 28px;
+        }
+
+        .social-icons a:hover {
+            transform: scale(1.15);
+            opacity: 0.8;
+        }
+
+        /* Navigation Bar */
+        .navbar {
+            background-color: #000;
+            padding: 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 50px;
+        }
+
+        .nav-left {
+            display: flex;
+            align-items: center;
+            height: 100%;
+        }
+
+        .nav-home {
+            background-color: #e74c3c;
+            color: white;
+            padding: 15px 30px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14px;
+            transition: background-color 0.3s;
+        }
+
+        .nav-home:hover {
+            background-color: #c0392b;
+        }
+
+        .nav-right {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .nav-right a {
+            color: white;
+            font-size: 18px;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .nav-right a:hover {
+            color: #e74c3c;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-top {
+                flex-direction: column;
+                padding: 30px 20px;
+            }
+
+            .header-right {
+                text-align: left;
+                margin-top: 20px;
+            }
+
+            .header-title {
+                font-size: 36px;
+            }
+
+            .navbar {
+                padding: 0 20px;
+                flex-wrap: wrap;
+                justify-content: space-between;
+            }
+
+            .nav-right {
+                gap: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Top Section -->
+    <div class="header-top">
+        <div class="header-left">
+            <h1 class="header-title">RICHARD B. SUNGCAD</h1>
+            <p class="header-subtitle">OUTPUT</p>
+        </div>
+        <div class="header-right">
+            <div class="contact-info">
+                <p class="phone"><i class="fas fa-phone"></i>+639614532994</p>
+                <p class="address">
+                    Purok Lower Bagong Silang, Balangasan District,<br>
+                    Pagadian City, Philippines
+                </p>
+            </div>
+            <div class="social-icons">
+                <a href="https://facebook.com" target="_blank" title="Facebook"><i class="fab fa-facebook"></i></a>
+                <a href="https://instagram.com" target="_blank" title="Instagram"><i class="fab fa-instagram"></i></a>
+                <a href="https://youtube.com" target="_blank" title="YouTube"><i class="fab fa-youtube"></i></a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation Bar -->
+    <div class="navbar">
+        <div class="nav-left">
+            <a href="#" class="nav-home">Home</a>
+        </div>
+        <div class="nav-right">
+            <a href="#" title="Shopping Bag"><i class="fas fa-shopping-bag"></i></a>
+            <a href="#" title="Favorites"><i class="fas fa-heart"></i></a>
+        </div>
+    </div>
+
+</body>
+</html>
